@@ -2,6 +2,9 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 
 const PlaytoContext = createContext();
 
+// ✅ deployed backend URL
+const API_BASE = "https://playto-challenge-gmbt.onrender.com";
+
 export const PlaytoProvider = ({ children }) => {
   const [state, setState] = useState({
     posts: [],
@@ -16,10 +19,10 @@ export const PlaytoProvider = ({ children }) => {
   /* ---------------- FETCH POSTS ---------------- */
   const refreshPosts = async () => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/posts/");
+      const res = await fetch(`${API_BASE}/api/posts/`);
       const data = await res.json();
 
-      // Newest posts first
+      // newest posts first
       const sortedPosts = data.sort((a, b) => b.id - a.id);
 
       setState(prev => ({
@@ -43,7 +46,7 @@ export const PlaytoProvider = ({ children }) => {
   const createPost = async content => {
     if (!content.trim()) return;
 
-    await fetch("http://127.0.0.1:8000/api/posts/", {
+    await fetch(`${API_BASE}/api/posts/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -60,7 +63,7 @@ export const PlaytoProvider = ({ children }) => {
   /* ---------------- LIKE POST ---------------- */
   const togglePostLike = async (postId, currentLikes) => {
     try {
-      await fetch(`http://127.0.0.1:8000/api/posts/${postId}/`, {
+      await fetch(`${API_BASE}/api/posts/${postId}/`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json"
@@ -80,7 +83,7 @@ export const PlaytoProvider = ({ children }) => {
   const addComment = async (postId, content, parent = null) => {
     if (!content.trim()) return;
 
-    await fetch("http://127.0.0.1:8000/api/comments/", {
+    await fetch(`${API_BASE}/api/comments/`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
